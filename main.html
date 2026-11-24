@@ -16,115 +16,204 @@
     <!-- id нужен, чтобы JS нашёл этот элемент -->
     <audio id="bg-audio" src="audio/EllektraJazz - Nocturne in Blue.mp3" preload="auto"></audio>
 
-    <!-- Шапка сайта (пока пустая) -->
-    <header></header>
+    <!-- Шапка сайта (якорь для ссылки «Наверх») -->
+    <header id="top"></header>
 
     <!-- Контейнер всех карточек: flex-ряд, перенос на новую строку при нехватке места -->
-    <main class="main_cantain">
+    <main id="cards" class="main_cantain">
 
         <!-- ===== Карточка 1: кошка ===== -->
-        <div class="carousel carousel_1">
-            <!-- Блок картинок: показывается только та, у которой есть класс active -->
-            <div class="slide">
-                <img src="cat.png" class="active" alt="1">
-                <img src="Cat icom.png" alt="2">
+        <div class="card-wrapper">
+            <div class="carousel carousel_1">
+                <!-- Блок картинок: показывается только та, у которой есть класс active -->
+                <div class="slide">
+                    <img src="cat.png" class="active" alt="1">
+                    <img src="Cat icom.png" alt="2">
+                </div>
+                <!-- Текст карточки -->
+                <div class="info">
+                    <h1>My first pet</h1>
+                    <p>Tyt kakoyto tekst</p>
+                </div>
+                <!-- Кнопки переключения картинок -->
+                <div class="buttons">
+                    <button class="prev">Назад</button>
+                    <button class="next">Вперёд</button>
+                </div>
             </div>
-            <!-- Текст карточки -->
-            <div class="info">
-                <h1>My first pet</h1>
-                <p>Tyt kakoyto tekst</p>
-            </div>
-            <!-- Кнопки переключения картинок -->
-            <div class="buttons">
-                <button class="prev">Назад</button>
-                <button class="next">Вперёд</button>
+            <!-- Подпись под карточкой -->
+            <div class="card-caption">
+                <p>Test</p>
+                <p>This is longer test</p>
+                <p>Very longer incredible test</p>
             </div>
         </div>
 
         <!-- ===== Карточка 2: игра ===== -->
-        <div class="carousel carousel_2">
-            <div class="slide">
-                <img src="Minecraft.png" class="active" alt="1">
-                <img src="minecraft-icon.png" alt="2">
+        <div class="card-wrapper">
+            <div class="carousel carousel_2">
+                <div class="slide">
+                    <img src="Minecraft.png" class="active" alt="1">
+                    <img src="minecraft-icon.png" alt="2">
+                </div>
+                <div class="info">
+                    <h1>My first game</h1>
+                    <p>tyt kakoyto tekst</p>
+                </div>
+                <div class="buttons">
+                    <button class="prev">Назад</button>
+                    <button class="next">Вперёд</button>
+                </div>
             </div>
-            <div class="info">
-                <h1>My first game</h1>
-                <p>tyt kakoyto tekst</p>
-            </div>
-            <div class="buttons">
-                <button class="prev">Назад</button>
-                <button class="next">Вперёд</button>
+            <!-- Подпись под карточкой -->
+            <div class="card-caption">
+                <p>Test</p>
+                <p>This is longer test</p>
+                <p>Very longer incredible test</p>
             </div>
         </div>
 
         <!-- ===== Карточка 3: школа ===== -->
-        <div class="carousel carousel_3">
-            <div class="slide">
-                <img src="school.png" class="active" alt="1">
-                <img src="School icon.png" alt="2">
+        <div class="card-wrapper">
+            <div class="carousel carousel_3">
+                <div class="slide">
+                    <img src="school.png" class="active" alt="1">
+                    <img src="School icon.png" alt="2">
+                </div>
+                <div class="info">
+                    <h1>My favorite school</h1>
+                    <p>tyt kakoyto tekst</p>
+                </div>
+                <div class="buttons">
+                    <button class="prev">Назад</button>
+                    <button class="next">Вперёд</button>
+                </div>
             </div>
-            <div class="info">
-                <h1>My favorite school</h1>
-                <p>tyt kakoyto tekst</p>
-            </div>
-            <div class="buttons">
-                <button class="prev">Назад</button>
-                <button class="next">Вперёд</button>
+            <!-- Подпись под карточкой -->
+            <div class="card-caption">
+                <p>Test</p>
+                <p>This is longer test</p>
+                <p>Very longer incredible test</p>
             </div>
         </div>
 
         <!-- ===== Карточка 4: кошка (копия) ===== -->
-        <div class="carousel carousel_4">
-            <div class="slide">
-                <img src="cat.png" class="active" alt="1">
-                <img src="Cat icom.png" alt="2">
+        <div class="card-wrapper">
+            <div class="carousel carousel_4">
+                <div class="slide">
+                    <img src="cat.png" class="active" alt="1">
+                    <img src="Cat icom.png" alt="2">
+                </div>
+                <div class="info">
+                    <h1>My first pet</h1>
+                    <p>Tyt kakoyto tekst</p>
+                </div>
+                <div class="buttons">
+                    <button class="prev">Назад</button>
+                    <button class="next">Вперёд</button>
+                </div>
             </div>
-            <div class="info">
-                <h1>My first pet</h1>
-                <p>Tyt kakoyto tekst</p>
-            </div>
-            <div class="buttons">
-                <button class="prev">Назад</button>
-                <button class="next">Вперёд</button>
+            <!-- Подпись под карточкой -->
+            <div class="card-caption">
+                <p>Test</p>
+                <p>This is longer test</p>
+                <p>Very longer incredible test</p>
             </div>
         </div>
 
         <!-- ===== Карточка 5: игра (копия) ===== -->
-        <div class="carousel carousel_5">
-            <div class="slide">
-                <img src="Minecraft.png" class="active" alt="1">
-                <img src="minecraft-icon.png" alt="2">
+        <div class="card-wrapper">
+            <div class="carousel carousel_5">
+                <div class="slide">
+                    <img src="Minecraft.png" class="active" alt="1">
+                    <img src="minecraft-icon.png" alt="2">
+                </div>
+                <div class="info">
+                    <h1>My first game</h1>
+                    <p>tyt kakoyto tekst</p>
+                </div>
+                <div class="buttons">
+                    <button class="prev">Назад</button>
+                    <button class="next">Вперёд</button>
+                </div>
             </div>
-            <div class="info">
-                <h1>My first game</h1>
-                <p>tyt kakoyto tekst</p>
-            </div>
-            <div class="buttons">
-                <button class="prev">Назад</button>
-                <button class="next">Вперёд</button>
+            <!-- Подпись под карточкой -->
+            <div class="card-caption">
+                <p>Test</p>
+                <p>This is longer test</p>
+                <p>Very longer incredible test</p>
             </div>
         </div>
 
         <!-- ===== Карточка 6: школа (копия) ===== -->
-        <div class="carousel carousel_6">
-            <div class="slide">
-                <img src="school.png" class="active" alt="1">
-                <img src="School icon.png" alt="2">
+        <div class="card-wrapper">
+            <div class="carousel carousel_6">
+                <div class="slide">
+                    <img src="school.png" class="active" alt="1">
+                    <img src="School icon.png" alt="2">
+                </div>
+                <div class="info">
+                    <h1>My favorite school</h1>
+                    <p>tyt kakoyto tekst</p>
+                </div>
+                <div class="buttons">
+                    <button class="prev">Назад</button>
+                    <button class="next">Вперёд</button>
+                </div>
             </div>
-            <div class="info">
-                <h1>My favorite school</h1>
-                <p>tyt kakoyto tekst</p>
-            </div>
-            <div class="buttons">
-                <button class="prev">Назад</button>
-                <button class="next">Вперёд</button>
+            <!-- Подпись под карточкой -->
+            <div class="card-caption">
+                <p>Test</p>
+                <p>This is longer test</p>
+                <p>Very longer incredible test</p>
             </div>
         </div>
 
     </main>
 
-    <!-- Подвал (пока пустой) -->
-    <footer></footer>
+    <!-- ===== Подвал сайта ===== -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- О проекте -->
+            <div class="footer-section" id="about">
+                <h2>Memorise</h2>
+                <p>Небольшой проект с карточками-каруселями, где можно сохранять и повторять важные темы.</p>
+            </div>
+
+            <!-- Навигация -->
+            <div class="footer-section">
+                <h3>Навигация</h3>
+                <ul class="footer-links">
+                    <li><a href="#top">Наверх</a></li>
+                    <li><a href="#cards">Карточки</a></li>
+                    <li><a href="#about">О проекте</a></li>
+                </ul>
+            </div>
+
+            <!-- Категории -->
+            <div class="footer-section">
+                <h3>Категории</h3>
+                <ul class="footer-links">
+                    <li><a href="#cards">Животные</a></li>
+                    <li><a href="#cards">Игры</a></li>
+                    <li><a href="#cards">Школа</a></li>
+                </ul>
+            </div>
+
+            <!-- Контакты -->
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>Email: <a href="mailto:hello@example.com">hello@example.com</a></p>
+                <p>Мы на связи: <a href="#">Telegram</a>, <a href="#">VK</a></p>
+            </div>
+        </div>
+
+        <!-- Нижняя строка подвала -->
+        <div class="footer-bottom">
+            <p>© 2026 Memorise. Все права защищены.</p>
+            <p>Сделано с помощью карточек и хорошего настроения</p>
+        </div>
+    </footer>
 
     <!-- Кнопка управления аудио: фиксирована в правом верхнем углу (см. CSS) -->
     <button id="audio-toggle" class="audio-btn" type="button">▶ Воспроизвести</button>
