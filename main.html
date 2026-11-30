@@ -5,7 +5,7 @@
     <!-- Кодировка страницы (поддержка кириллицы) -->
     <meta charset="UTF-8">
     <!-- Заголовок вкладки браузера -->
-    <title>Карусель</title>
+    <title>Карусель карточек</title>
     <!-- Подключение стилей -->
     <link rel="stylesheet" href="style.css">
     <!-- Подключение скрипта; defer = выполняется после загрузки HTML -->
@@ -19,156 +19,278 @@
     <!-- Шапка сайта (якорь для ссылки «Наверх») -->
     <header id="top"></header>
 
-    <!-- Контейнер всех карточек: flex-ряд, перенос на новую строку при нехватке места -->
+    <!-- ===== Карусель карточек ===== -->
     <main id="cards" class="main_cantain">
+        <h1 class="section-title">Мои карточки</h1>
 
-        <!-- ===== Карточка 1: кошка ===== -->
-        <div class="card-wrapper">
-            <div class="carousel carousel_1">
-                <!-- Блок картинок: показывается только та, у которой есть класс active -->
-                <div class="slide">
-                    <img src="cat.png" class="active" alt="1">
-                    <img src="Cat icom.png" alt="2">
-                </div>
-                <!-- Текст карточки -->
-                <div class="info">
-                    <h1>My first pet</h1>
-                    <p>Tyt kakoyto tekst</p>
-                </div>
-                <!-- Кнопки переключения картинок -->
-                <div class="buttons">
-                    <button class="prev">Назад</button>
-                    <button class="next">Вперёд</button>
+        <div class="carousel-shell">
+            <!-- Кнопка предыдущей карточки -->
+            <button class="card-nav card-nav-prev" type="button" aria-label="Предыдущая карточка">‹</button>
+
+            <!-- Окно, в котором видна только одна карточка -->
+            <div class="cards-viewport">
+                <!-- Дорожка со всеми карточками; сдвигается через transform -->
+                <div class="cards-track">
+
+                    <!-- ===== Карточка 1: кошка ===== -->
+                    <div class="card-wrapper">
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <!-- Лицевая сторона -->
+                                <div class="flip-card-face flip-card-front">
+                                    <div class="carousel carousel_1">
+                                        <div class="slide">
+                                            <img src="cat.png" class="active" alt="1">
+                                            <img src="Cat icom.png" alt="2">
+                                        </div>
+                                        <div class="info">
+                                            <h2>My first pet</h2>
+                                            <p>Tyt kakoyto tekst</p>
+                                        </div>
+                                        <div class="buttons">
+                                            <button class="prev" type="button">Назад</button>
+                                            <button class="next" type="button">Вперёд</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Оборотная сторона -->
+                                <div class="flip-card-face flip-card-back">
+                                    <h2>My first pet</h2>
+                                    <p class="back-label">Обратная сторона</p>
+                                    <p>Кошка — одно из первых домашних животных. Здесь можно записать интересные факты, которые хочется запомнить.</p>
+                                    <div class="back-tags">
+                                        <span>Животные</span>
+                                        <span>Карточка 1</span>
+                                    </div>
+                                    <p class="back-hint">Нажмите «Перевернуть», чтобы вернуться к картинке.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Подпись под карточкой -->
+                        <div class="card-caption">
+                            <p>Test</p>
+                            <p>This is longer test</p>
+                            <p>Very longer incredible test</p>
+                        </div>
+                    </div>
+
+                    <!-- ===== Карточка 2: игра ===== -->
+                    <div class="card-wrapper">
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-face flip-card-front">
+                                    <div class="carousel carousel_2">
+                                        <div class="slide">
+                                            <img src="Minecraft.png" class="active" alt="1">
+                                            <img src="minecraft-icon.png" alt="2">
+                                        </div>
+                                        <div class="info">
+                                            <h2>My first game</h2>
+                                            <p>tyt kakoyto tekst</p>
+                                        </div>
+                                        <div class="buttons">
+                                            <button class="prev" type="button">Назад</button>
+                                            <button class="next" type="button">Вперёд</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flip-card-face flip-card-back">
+                                    <h2>My first game</h2>
+                                    <p class="back-label">Обратная сторона</p>
+                                    <p>Minecraft — игра, в которой можно строить, добывать ресурсы и исследовать большой мир.</p>
+                                    <div class="back-tags">
+                                        <span>Игры</span>
+                                        <span>Карточка 2</span>
+                                    </div>
+                                    <p class="back-hint">Нажмите «Перевернуть», чтобы вернуться к картинке.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-caption">
+                            <p>Test</p>
+                            <p>This is longer test</p>
+                            <p>Very longer incredible test</p>
+                        </div>
+                    </div>
+
+                    <!-- ===== Карточка 3: школа ===== -->
+                    <div class="card-wrapper">
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-face flip-card-front">
+                                    <div class="carousel carousel_3">
+                                        <div class="slide">
+                                            <img src="school.png" class="active" alt="1">
+                                            <img src="School icon.png" alt="2">
+                                        </div>
+                                        <div class="info">
+                                            <h2>My favorite school</h2>
+                                            <p>tyt kakoyto tekst</p>
+                                        </div>
+                                        <div class="buttons">
+                                            <button class="prev" type="button">Назад</button>
+                                            <button class="next" type="button">Вперёд</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flip-card-face flip-card-back">
+                                    <h2>My favorite school</h2>
+                                    <p class="back-label">Обратная сторона</p>
+                                    <p>Здесь можно хранить заметки о любимых предметах, учителях и школьных днях.</p>
+                                    <div class="back-tags">
+                                        <span>Школа</span>
+                                        <span>Карточка 3</span>
+                                    </div>
+                                    <p class="back-hint">Нажмите «Перевернуть», чтобы вернуться к картинке.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-caption">
+                            <p>Test</p>
+                            <p>This is longer test</p>
+                            <p>Very longer incredible test</p>
+                        </div>
+                    </div>
+
+                    <!-- ===== Карточка 4: кошка (копия) ===== -->
+                    <div class="card-wrapper">
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-face flip-card-front">
+                                    <div class="carousel carousel_4">
+                                        <div class="slide">
+                                            <img src="cat.png" class="active" alt="1">
+                                            <img src="Cat icom.png" alt="2">
+                                        </div>
+                                        <div class="info">
+                                            <h2>My first pet</h2>
+                                            <p>Tyt kakoyto tekst</p>
+                                        </div>
+                                        <div class="buttons">
+                                            <button class="prev" type="button">Назад</button>
+                                            <button class="next" type="button">Вперёд</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flip-card-face flip-card-back">
+                                    <h2>My first pet</h2>
+                                    <p class="back-label">Обратная сторона</p>
+                                    <p>Ещё одна карточка про кошку. Добавьте свои наблюдения или вопросы для повторения.</p>
+                                    <div class="back-tags">
+                                        <span>Животные</span>
+                                        <span>Карточка 4</span>
+                                    </div>
+                                    <p class="back-hint">Нажмите «Перевернуть», чтобы вернуться к картинке.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-caption">
+                            <p>Test</p>
+                            <p>This is longer test</p>
+                            <p>Very longer incredible test</p>
+                        </div>
+                    </div>
+
+                    <!-- ===== Карточка 5: игра (копия) ===== -->
+                    <div class="card-wrapper">
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-face flip-card-front">
+                                    <div class="carousel carousel_5">
+                                        <div class="slide">
+                                            <img src="Minecraft.png" class="active" alt="1">
+                                            <img src="minecraft-icon.png" alt="2">
+                                        </div>
+                                        <div class="info">
+                                            <h2>My first game</h2>
+                                            <p>tyt kakoyto tekst</p>
+                                        </div>
+                                        <div class="buttons">
+                                            <button class="prev" type="button">Назад</button>
+                                            <button class="next" type="button">Вперёд</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flip-card-face flip-card-back">
+                                    <h2>My first game</h2>
+                                    <p class="back-label">Обратная сторона</p>
+                                    <p>Вторая карточка про игру. Что запомнилось больше всего: миры, сборка или приключения?</p>
+                                    <div class="back-tags">
+                                        <span>Игры</span>
+                                        <span>Карточка 5</span>
+                                    </div>
+                                    <p class="back-hint">Нажмите «Перевернуть», чтобы вернуться к картинке.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-caption">
+                            <p>Test</p>
+                            <p>This is longer test</p>
+                            <p>Very longer incredible test</p>
+                        </div>
+                    </div>
+
+                    <!-- ===== Карточка 6: школа (копия) ===== -->
+                    <div class="card-wrapper">
+                        <div class="flip-card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-face flip-card-front">
+                                    <div class="carousel carousel_6">
+                                        <div class="slide">
+                                            <img src="school.png" class="active" alt="1">
+                                            <img src="School icon.png" alt="2">
+                                        </div>
+                                        <div class="info">
+                                            <h2>My favorite school</h2>
+                                            <p>tyt kakoyto tekst</p>
+                                        </div>
+                                        <div class="buttons">
+                                            <button class="prev" type="button">Назад</button>
+                                            <button class="next" type="button">Вперёд</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flip-card-face flip-card-back">
+                                    <h2>My favorite school</h2>
+                                    <p class="back-label">Обратная сторона</p>
+                                    <p>Вторая карточка про школу. Какие темы хочется повторить перед контрольной?</p>
+                                    <div class="back-tags">
+                                        <span>Школа</span>
+                                        <span>Карточка 6</span>
+                                    </div>
+                                    <p class="back-hint">Нажмите «Перевернуть», чтобы вернуться к картинке.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-caption">
+                            <p>Test</p>
+                            <p>This is longer test</p>
+                            <p>Very longer incredible test</p>
+                        </div>
+                    </div>
+
                 </div>
             </div>
-            <!-- Подпись под карточкой -->
-            <div class="card-caption">
-                <p>Test</p>
-                <p>This is longer test</p>
-                <p>Very longer incredible test</p>
-            </div>
+
+            <!-- Кнопка следующей карточки -->
+            <button class="card-nav card-nav-next" type="button" aria-label="Следующая карточка">›</button>
         </div>
 
-        <!-- ===== Карточка 2: игра ===== -->
-        <div class="card-wrapper">
-            <div class="carousel carousel_2">
-                <div class="slide">
-                    <img src="Minecraft.png" class="active" alt="1">
-                    <img src="minecraft-icon.png" alt="2">
-                </div>
-                <div class="info">
-                    <h1>My first game</h1>
-                    <p>tyt kakoyto tekst</p>
-                </div>
-                <div class="buttons">
-                    <button class="prev">Назад</button>
-                    <button class="next">Вперёд</button>
-                </div>
-            </div>
-            <!-- Подпись под карточкой -->
-            <div class="card-caption">
-                <p>Test</p>
-                <p>This is longer test</p>
-                <p>Very longer incredible test</p>
-            </div>
+        <!-- Точки-индикаторы карточек -->
+        <div class="carousel-dots" role="group" aria-label="Выбор карточки">
+            <button class="carousel-dot is-active" type="button" data-index="0" aria-label="Карточка 1"></button>
+            <button class="carousel-dot" type="button" data-index="1" aria-label="Карточка 2"></button>
+            <button class="carousel-dot" type="button" data-index="2" aria-label="Карточка 3"></button>
+            <button class="carousel-dot" type="button" data-index="3" aria-label="Карточка 4"></button>
+            <button class="carousel-dot" type="button" data-index="4" aria-label="Карточка 5"></button>
+            <button class="carousel-dot" type="button" data-index="5" aria-label="Карточка 6"></button>
         </div>
 
-        <!-- ===== Карточка 3: школа ===== -->
-        <div class="card-wrapper">
-            <div class="carousel carousel_3">
-                <div class="slide">
-                    <img src="school.png" class="active" alt="1">
-                    <img src="School icon.png" alt="2">
-                </div>
-                <div class="info">
-                    <h1>My favorite school</h1>
-                    <p>tyt kakoyto tekst</p>
-                </div>
-                <div class="buttons">
-                    <button class="prev">Назад</button>
-                    <button class="next">Вперёд</button>
-                </div>
-            </div>
-            <!-- Подпись под карточкой -->
-            <div class="card-caption">
-                <p>Test</p>
-                <p>This is longer test</p>
-                <p>Very longer incredible test</p>
-            </div>
+        <!-- Управление переворотом текущей карточки -->
+        <div class="carousel-controls">
+            <button id="flip-card-btn" class="control-btn" type="button">Перевернуть карточку</button>
+            <span id="card-counter" class="card-counter">1 / 6</span>
         </div>
-
-        <!-- ===== Карточка 4: кошка (копия) ===== -->
-        <div class="card-wrapper">
-            <div class="carousel carousel_4">
-                <div class="slide">
-                    <img src="cat.png" class="active" alt="1">
-                    <img src="Cat icom.png" alt="2">
-                </div>
-                <div class="info">
-                    <h1>My first pet</h1>
-                    <p>Tyt kakoyto tekst</p>
-                </div>
-                <div class="buttons">
-                    <button class="prev">Назад</button>
-                    <button class="next">Вперёд</button>
-                </div>
-            </div>
-            <!-- Подпись под карточкой -->
-            <div class="card-caption">
-                <p>Test</p>
-                <p>This is longer test</p>
-                <p>Very longer incredible test</p>
-            </div>
-        </div>
-
-        <!-- ===== Карточка 5: игра (копия) ===== -->
-        <div class="card-wrapper">
-            <div class="carousel carousel_5">
-                <div class="slide">
-                    <img src="Minecraft.png" class="active" alt="1">
-                    <img src="minecraft-icon.png" alt="2">
-                </div>
-                <div class="info">
-                    <h1>My first game</h1>
-                    <p>tyt kakoyto tekst</p>
-                </div>
-                <div class="buttons">
-                    <button class="prev">Назад</button>
-                    <button class="next">Вперёд</button>
-                </div>
-            </div>
-            <!-- Подпись под карточкой -->
-            <div class="card-caption">
-                <p>Test</p>
-                <p>This is longer test</p>
-                <p>Very longer incredible test</p>
-            </div>
-        </div>
-
-        <!-- ===== Карточка 6: школа (копия) ===== -->
-        <div class="card-wrapper">
-            <div class="carousel carousel_6">
-                <div class="slide">
-                    <img src="school.png" class="active" alt="1">
-                    <img src="School icon.png" alt="2">
-                </div>
-                <div class="info">
-                    <h1>My favorite school</h1>
-                    <p>tyt kakoyto tekst</p>
-                </div>
-                <div class="buttons">
-                    <button class="prev">Назад</button>
-                    <button class="next">Вперёд</button>
-                </div>
-            </div>
-            <!-- Подпись под карточкой -->
-            <div class="card-caption">
-                <p>Test</p>
-                <p>This is longer test</p>
-                <p>Very longer incredible test</p>
-            </div>
-        </div>
-
     </main>
 
     <!-- ===== Подвал сайта ===== -->

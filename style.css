@@ -1,24 +1,107 @@
-/* ===== Ряд из карточек (контейнер) ===== */
+/* ===== Секция с каруселью карточек ===== */
 .main_cantain {
-    /* Флекс-контейнер: карточки в ряд */
     display: flex;
-    /* Выравнивание по центру по горизонтали */
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.section-title {
+    margin: 0 0 24px;
+    font-size: 28px;
+    text-align: center;
+}
+
+/* Стрелки + окно карусели в одном ряду */
+.carousel-shell {
+    display: flex;
+    align-items: center;
     justify-content: center;
-    /* Выравнивание по верху по вертикали */
-    align-items: flex-start;
-    /* Отступ между карточками */
+    gap: 18px;
+}
+
+/* ===== Кнопки листания карточек ===== */
+.card-nav {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    padding: 0;
+    border: 2px solid #333;
+    border-radius: 50%;
+    background-color: lightskyblue;
+    cursor: pointer;
+    font-size: 28px;
+    line-height: 1;
+}
+
+.card-nav:hover {
+    background-color: #87cefa;
+}
+
+/* Видна только одна карточка */
+.cards-viewport {
+    width: 320px;
+    overflow: hidden;
+}
+
+/* Дорожка с карточками: сдвигается через transform в JS */
+.cards-track {
+    display: flex;
     gap: 40px;
-    /* Перенос на новую строку, если не помещается */
-    flex-wrap: wrap;
-    /* Внутренний отступ контейнера */
-    padding: 40px;
+    transition: transform 0.45s ease;
 }
 
 /* ===== Обёртка карточки вместе с подписью ===== */
 .card-wrapper {
-    /* Ширина такая же, как у карточки */
+    flex: 0 0 320px;
     width: 320px;
     box-sizing: border-box;
+}
+
+/* ===== Переворачиваемая карточка ===== */
+.flip-card {
+    width: 100%;
+    height: 470px;
+    /* Перспектива нужна для эффекта переворота */
+    perspective: 1200px;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* Сохраняем 3D-пространство для двух сторон */
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+}
+
+/* При перевороте внутренний блок поворачивается на 180 градусов */
+.flip-card.is-flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Лицевая и оборотная стороны занимают одно и то же место */
+.flip-card-face {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 2px solid #333;
+    border-radius: 12px;
+    background: burlywood;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+    /* Скрываем обратную сторону, пока карточка не перевёрнута */
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+    transform: rotateY(180deg);
+    background: #f0c98f;
 }
 
 /* ===== Подпись под карточкой ===== */
@@ -32,34 +115,18 @@
     margin: 4px 0;
 }
 
-/* ===== Одна карточка ===== */
+/* ===== Карусель картинок на лицевой стороне ===== */
 .carousel {
-    /* Фиксированная ширина карточки */
-    width: 320px;
-    /* padding не увеличивает ширину */
+    width: 100%;
     box-sizing: border-box;
-    /* Фон карточки */
-    background: burlywood;
-    /* Рамка */
-    border: 2px solid #333;
-    /* Скругление углов */
-    border-radius: 12px;
-    /* Внутренний отступ */
-    padding: 12px;
-    /* Внутри карточки элементы идут колонкой */
     display: flex;
     flex-direction: column;
-    /* Отступ между блоками внутри карточки */
     gap: 10px;
 }
 
-/* ===== Область картинки карусели ===== */
 .slide {
-    /* Фиксированная высота области картинки */
     height: 300px;
-    /* Лишнее обрезается */
     overflow: hidden;
-    /* Скругление */
     border-radius: 8px;
 }
 
@@ -68,17 +135,16 @@
     display: none;
     width: 100%;
     height: 100%;
-    /* Картинка заполняет область, обрезаясь по краям */
     object-fit: cover;
 }
 
-/* Показываем только активную картинку (у неё есть класс active) */
+/* Показываем только активную картинку */
 .carousel img.active {
     display: block;
 }
 
 /* ===== Текст карточки ===== */
-.info h1 {
+.info h2 {
     font-size: 20px;
     margin: 0 0 6px;
 }
@@ -88,7 +154,7 @@
     font-size: 15px;
 }
 
-/* ===== Две кнопки под карточкой ===== */
+/* ===== Кнопки смены картинки ===== */
 .buttons {
     display: flex;
     justify-content: space-between;
@@ -96,11 +162,97 @@
 }
 
 .buttons button {
-    /* Кнопки делят ширину поровну */
     flex: 1;
     padding: 8px;
     cursor: pointer;
     background-color: lightskyblue;
+}
+
+/* ===== Оборотная сторона карточки ===== */
+.flip-card-back h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.back-label {
+    margin: 0;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #6b4423;
+    letter-spacing: 0.5px;
+}
+
+.flip-card-back > p:not(.back-label):not(.back-hint) {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.back-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.back-tags span {
+    padding: 4px 10px;
+    border: 1px solid #8b5a2b;
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+.back-hint {
+    margin: auto 0 0;
+    padding-top: 10px;
+    border-top: 1px solid #c9a06a;
+    font-size: 13px;
+    color: #6b4423;
+}
+
+/* ===== Точки-индикаторы ===== */
+.carousel-dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.carousel-dot {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 2px solid #333;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.carousel-dot.is-active {
+    background: #333;
+}
+
+/* ===== Кнопка переворота и счётчик ===== */
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.control-btn {
+    padding: 8px 14px;
+    cursor: pointer;
+    background-color: lightskyblue;
+    border: 2px solid #333;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.control-btn:hover {
+    background-color: #87cefa;
+}
+
+.card-counter {
+    font-size: 14px;
 }
 
 /* ===== Фон страницы ===== */
@@ -178,7 +330,21 @@ body {
     margin: 0;
 }
 
-/* На узких экранах колонки перестраиваются в две */
+/* ===== Кнопка аудио (правый верхний угол) ===== */
+.audio-btn {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 1000;
+    padding: 8px 12px;
+    cursor: pointer;
+    background-color: lightskyblue;
+    border: 2px solid #333;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* ===== Адаптация ===== */
 @media (max-width: 800px) {
     .footer-container {
         grid-template-columns: repeat(2, 1fr);
@@ -192,23 +358,17 @@ body {
 }
 
 @media (max-width: 480px) {
+    .carousel-shell {
+        gap: 8px;
+    }
+
+    .card-nav {
+        width: 36px;
+        height: 36px;
+        font-size: 22px;
+    }
+
     .footer-container {
         grid-template-columns: 1fr;
     }
-}
-
-/* ===== Кнопка аудио (правый верхний угол) ===== */
-.audio-btn {
-    /* Фиксирована относительно окна: не двигает другие элементы */
-    position: fixed;
-    top: 12px;
-    right: 12px;
-    /* Поверх остального контента */
-    z-index: 1000;
-    padding: 8px 12px;
-    cursor: pointer;
-    background-color: lightskyblue;
-    border: 2px solid #333;
-    border-radius: 8px;
-    font-size: 14px;
 }
