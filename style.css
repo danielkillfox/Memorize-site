@@ -1,3 +1,71 @@
+/* ===== Шапка с гирляндой из звёзд ===== */
+.stars-header {
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    /* Гирлянда декоративная и не должна перехватывать клики */
+    pointer-events: none;
+}
+
+.stars-garland {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+}
+
+/* Верёвка */
+.garland-rope,
+.garland-rope-shadow {
+    fill: none;
+    stroke: #6b4423;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.garland-rope-shadow {
+    stroke: rgba(107, 68, 35, 0.25);
+    stroke-width: 4;
+}
+
+/* Узелок на верёвке */
+.rope-knot {
+    fill: #6b4423;
+}
+
+/* Нить, на которой висит звезда */
+.star-string {
+    stroke: #8b5a2b;
+    stroke-width: 1.5;
+}
+
+/* Качание звезды относительно точки крепления */
+.star-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+    animation: star-sway var(--dur, 3.4s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+@keyframes star-sway {
+    from { transform: rotate(-8deg); }
+    to   { transform: rotate(8deg); }
+}
+
+/* Сама звезда */
+.star-shape {
+    fill: url(#starGold);
+    stroke: #a86a12;
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: star-twinkle 2.2s ease-in-out var(--twinkle-delay, 0s) infinite alternate;
+}
+
+@keyframes star-twinkle {
+    from { transform: scale(0.94); filter: brightness(0.92); }
+    to   { transform: scale(1.06); filter: brightness(1.14); }
+}
+
 /* ===== Секция с каруселью карточек ===== */
 .main_cantain {
     display: flex;

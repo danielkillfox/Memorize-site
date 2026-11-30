@@ -16,8 +16,83 @@
     <!-- id нужен, чтобы JS нашёл этот элемент -->
     <audio id="bg-audio" src="audio/EllektraJazz - Nocturne in Blue.mp3" preload="auto"></audio>
 
-    <!-- Шапка сайта (якорь для ссылки «Наверх») -->
-    <header id="top"></header>
+    <!-- Шапка сайта: якорь «Наверх» + декоративная гирлянда из звёзд -->
+    <header id="top" class="stars-header">
+        <svg class="stars-garland" viewBox="0 0 800 180" xmlns="http://www.w3.org/2000/svg"
+             role="img" aria-label="Звёзды, висящие на верёвочке">
+            <defs>
+                <linearGradient id="starGold" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#fff6b0" />
+                    <stop offset="50%" stop-color="#ffd34d" />
+                    <stop offset="100%" stop-color="#e89b18" />
+                </linearGradient>
+            </defs>
+
+            <!-- Верёвка с лёгким провисанием -->
+            <path class="garland-rope-shadow" d="M 0 43 Q 400 93 800 43" />
+            <path class="garland-rope" d="M 0 40 Q 400 90 800 40" />
+
+            <!-- Звезда 1 -->
+            <g transform="translate(120 52.75)">
+                <circle class="rope-knot" cx="0" cy="0" r="3" />
+                <g class="star-sway" style="--dur: 3.1s; --delay: -0.2s">
+                    <line class="star-string" x1="0" y1="0" x2="0" y2="55" />
+                    <g transform="translate(0 75)">
+                        <polygon class="star-shape" style="--twinkle-delay: -0.5s"
+                                 points="0,-18 5,-6 18,-6 8,2 12,16 0,8 -12,16 -8,2 -18,-6 -5,-6" />
+                    </g>
+                </g>
+            </g>
+
+            <!-- Звезда 2 -->
+            <g transform="translate(280 62.75)">
+                <circle class="rope-knot" cx="0" cy="0" r="3" />
+                <g class="star-sway" style="--dur: 3.6s; --delay: -1.1s">
+                    <line class="star-string" x1="0" y1="0" x2="0" y2="55" />
+                    <g transform="translate(0 75)">
+                        <polygon class="star-shape" style="--twinkle-delay: -1.4s"
+                                 points="0,-18 5,-6 18,-6 8,2 12,16 0,8 -12,16 -8,2 -18,-6 -5,-6" />
+                    </g>
+                </g>
+            </g>
+
+            <!-- Звезда 3 (самая низкая, в центре) -->
+            <g transform="translate(400 65)">
+                <circle class="rope-knot" cx="0" cy="0" r="3" />
+                <g class="star-sway" style="--dur: 3.3s; --delay: -0.7s">
+                    <line class="star-string" x1="0" y1="0" x2="0" y2="60" />
+                    <g transform="translate(0 80)">
+                        <polygon class="star-shape" style="--twinkle-delay: -0.9s"
+                                 points="0,-20 5.5,-6.5 20,-6.5 9,2 13,18 0,9 -13,18 -9,2 -20,-6.5 -5.5,-6.5" />
+                    </g>
+                </g>
+            </g>
+
+            <!-- Звезда 4 -->
+            <g transform="translate(520 62.75)">
+                <circle class="rope-knot" cx="0" cy="0" r="3" />
+                <g class="star-sway" style="--dur: 3.8s; --delay: -1.8s">
+                    <line class="star-string" x1="0" y1="0" x2="0" y2="55" />
+                    <g transform="translate(0 75)">
+                        <polygon class="star-shape" style="--twinkle-delay: -2.1s"
+                                 points="0,-18 5,-6 18,-6 8,2 12,16 0,8 -12,16 -8,2 -18,-6 -5,-6" />
+                    </g>
+                </g>
+            </g>
+
+            <!-- Звезда 5 -->
+            <g transform="translate(680 52.75)">
+                <circle class="rope-knot" cx="0" cy="0" r="3" />
+                <g class="star-sway" style="--dur: 3.4s; --delay: -2.5s">
+                    <line class="star-string" x1="0" y1="0" x2="0" y2="55" />
+                    <g transform="translate(0 75)">
+                        <polygon class="star-shape" style="--twinkle-delay: -2.7s"
+                                 points="0,-18 5,-6 18,-6 8,2 12,16 0,8 -12,16 -8,2 -18,-6 -5,-6" />
+                    </g>
+                </g>
+            </g>
+        </svg>
+    </header>
 
     <!-- ===== Карусель карточек ===== -->
     <main id="cards" class="main_cantain">
